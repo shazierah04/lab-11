@@ -1,0 +1,40 @@
+<label>Vibration (mm/s) 
+<input id="vib" type="range" min="0" max="10" 
+ step="0.5" value="2"></label>
+
+<!doctype html> 
+<html lang="en"> 
+<head> 
+<meta charset="utf-8"> 
+<meta name="viewport" content="width=device-width,initial-scale=1"> 
+<script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script> 
+<script src="https://cdn.jsdelivr.net/npm/@ar-js-org/ar.js@3.4.7/aframe/build/aframe-ar.js"></script> 
+<script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.3/dist/mqtt.min.js"></script> 
+<link rel="stylesheet" href="style.css"> 
+</head> 
+<body> 
+<section> 
+<input id="group" placeholder="Unique group code"> 
+<button id="connect">Connect MQTT</button> 
+<button id="local">Local mode</button> 
+<label>Temperature <input id="temp" type="range" 
+ min="20" max="100" value="40"></label> 
+<p id="network">Local mode</p><p id="reading"></p> 
+</section> 
+<a-scene embedded vr-mode-ui="enabled: false" 
+ arjs="sourceType: webcam; debugUIEnabled: false;"> 
+<a-marker preset="hiro"> 
+<a-cylinder id="motor" rotation="0 0 90" radius=".35" 
+ height=".9" position="0 .4 0" color="green"></a-cylinder> 
+<a-cylinder rotation="0 0 90" radius=".1" height=".4" 
+ position=".6 .4 0" color="silver"></a-cylinder> 
+<a-box position="0 .1 0" scale="1 .15 .8" color="#555"></a-box> 
+<a-text value="Motor housing" align="center" 
+ position="0 .85 0" rotation="-90 0 0" color="white"></a-text> 
+<a-text id="label" align="center" width="3" 
+ position="0 1.1 0" rotation="-90 0 0" color="white"></a-text> 
+</a-marker> 
+<a-entity camera></a-entity> 
+</a-scene> 
+<script src="app.js"></script> 
+</body></html> 
